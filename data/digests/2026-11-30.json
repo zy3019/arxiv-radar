@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-30",
+  "fetched": 412,
+  "matched": 165,
+  "entries": [
+    {
+      "paper": {
+        "id": "2611.36899",
+        "title": "JANUS: Permission-Guided Intrusion Detection in Kubernetes via Cross-Modal Association",
+        "abstract": "Kubernetes has become a widely adopted platform for deploying and orchestrating cloud-native applications that support critical services. Workload permissions govern access to Kubernetes resources, but their abuse can expose sensitive information and enable privilege escalation. Static analysis of role-based access control (RBAC) configurations can identify workloads' effective permissions and potential privilege-escalation paths, but cannot establish whether these permissions are exercised at runtime. In contrast, runtime intrusion detection based on system calls or provenance graphs can identify anomalous behavior, but lacks the authorization context needed to interpret such behavior in terms of Kubernetes permissions. To address these limitations, we propose JANUS, a permission-guided intrusion detection method for Kubernetes that integrates static authorization semantics with runtime behavioral evidence. JANUS first identifies high-risk effective permissions and extracts their authorization subgraphs from Kubernetes configurations, then constructs permission-event training pairs through controlled execution and offline Audit verification. Using these pairs, a cross-modal model learns associations between permission semantics and runtime behavior. The resulting historical permission evidence is incorporated into provenance-graph representations through gated residual fusion, enabling permission-conditioned node-level anomaly detection. Experimental results show that JANUS achieves an F1 score of 0.3697 and a Matthews correlation coefficient (MCC) of 0.3247 in node-level detection, the latter accounting for all four outcomes of binary classification and complementing F1 under class imbalance. Compared with detection without permission conditioning, JANUS reduces false-positive nodes by approximately 14.3% while maintaining comparable recall.",
+        "authors": [
+          "Yongqiang Li",
+          "Tao Luo",
+          "Guohua Xin",
+          "Cong Wang",
+          "Xinke Zhang",
+          "Jiongchi Yu",
+          "Guangquan Xu"
+        ],
+        "categories": [
+          "cs.CR"
+        ],
+        "published": "2026-11-27T05:01:22Z",
+        "url": "https://arxiv.org/abs/2611.36899",
+        "pdf_url": "https://arxiv.org/pdf/2611.36899"
+      },
+      "lexical_score": 35.014,
+      "review": {
+        "score": 7,
+        "title_translated": "JANUS：通过跨模态关联实现 Kubernetes 中权限引导的入侵检测",
+        "tldr": "JANUS 将 Kubernetes RBAC 静态权限语义与运行时溯源图行为证据结合，实现权限条件化的节点级异常检测。",
+        "method": "先从 Kubernetes 配置中提取高风险有效权限及授权子图，通过受控执行与离线 Audit 验证构造权限-事件训练对，用跨模态模型学习权限语义与运行时行为的关联，再经门控残差融合注入溯源图表示，做权限条件化的节点级检测。",
+        "findings": "节点级检测 F1 为 0.3697、MCC 为 0.3247；相比无权限条件的检测，假阳性节点减少约 14.3%，召回率相当。",
+        "why_relevant": "该工作在溯源图检测中引入权限这一额外上下文并做图表示融合，属于 APT 与溯源图入侵检测方向，可为其节点级检测与评测思路提供参考。",
+        "tags": [
+          "Kubernetes",
+          "溯源图",
+          "入侵检测",
+          "RBAC"
+        ]
+      }
+    },
+    {
+      "paper": {
+        "id": "2611.36399",
+        "title": "An Empirical Evaluation of Validation Practices for Machine Learning-Based Network Intrusion Detection",
+        "abstract": "Machine Learning (ML) techniques have attracted significant research interest in this domain, with numerous studies reporting near-perfect results on widely used intrusion datasets. In this practical experience report, we conduct a systematic evaluation as a reality check of current ML-based intrusion detection approaches reported in the literature,focusing on widely used public datasets under more careful evaluation conditions. We first reproduce representative prior studies using commonly adopted validation practices, highlighting how easily reported results can become biased. The same models are then reevaluated under stricter, leakage-resistant conditions, revealing that performance is frequently inflated by improper partitioning and weak cross-dataset generalization. Model behavior is analyzed across binary, multiclass, and expert detection tasks, as well as under cross-dataset validation, to identify limitations under more realistic assumptions. Overall, our results indicate that the effective detection capability of current MLbased IDS on public flow datasets appears to be substantially more limited than suggested by optimistic benchmark results, highlighting the need for caution when interpreting reported performance and for greater rigor in empirical evaluation.",
+        "authors": [
+          "João R. Campos"
+        ],
+        "categories": [
+          "cs.CR",
+          "cs.LG"
+        ],
+        "published": "2026-11-26T17:07:08Z",
+        "url": "https://arxiv.org/abs/2611.36399",
+        "pdf_url": "https://arxiv.org/pdf/2611.36399"
+      },
+      "lexical_score": 16.573,
+      "review": {
+        "score": 6,
+        "title_translated": "基于机器学习的网络入侵检测验证实践的实证评估",
+        "tldr": "该实践报告系统复现并重新评估现有 ML 网络入侵检测研究，揭示常用验证实践导致性能被高估，强调需要更严谨的评测。",
+        "method": "先用常见验证实践复现代表性研究，再在严格防泄漏条件下重新评估同一批模型，覆盖二分类、多分类、专家检测任务及跨数据集验证。",
+        "findings": "作者指出性能常因不当划分和跨数据集泛化弱而被夸大；当前 ML IDS 在公开流量数据集上的实际检测能力明显弱于乐观基准结果所显示的水平。",
+        "why_relevant": "该文关注评测方法与基准可靠性，与研究者对 DARPA TC、OpTC 标注和基准问题的兴趣同属评测批判脉络，但对象是网络流量而非溯源图。",
+        "tags": [
+          "评测方法",
+          "网络入侵检测",
+          "数据泄漏",
+          "基准复现"
+        ]
+      }
+    }
+  ]
+}
