@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-01",
+  "fetched": 594,
+  "matched": 226,
+  "entries": [
+    {
+      "paper": {
+        "id": "2611.41244",
+        "title": "MuTGN: A Multilinear Tensor-based Autoencoder for Anomaly Detection in Temporal Graphs",
+        "abstract": "Anomaly detection in temporal graphs is an important challenge with numerous applications. In recent years, a large number of methods for detecting edge, node, and graph-level anomalies have been developed. Yet, most methods target anomalies that manifest at individual timestamps, overlooking window-level anomalies: anomalies that may arise from an abnormal temporal ordering of graph snapshots. While some tensor-based methods have been proposed for detecting abnormal windows, existing solutions struggle with the sparsity of real-world temporal graphs and neglect the nodal attributes. To address these limitations, this work introduces MuTGN, a novel tensor-based autoencoder architecture for window anomaly detection in attributed temporal graphs. MuTGN leverages multilinear algebra to map entire windows of an attributed temporal graph into a compact latent core tensor from which both the evolving graph topology and time-varying node attributes can be reconstructed. Anomalies are then detected by training MuTGN on normal data and identifying windows with high reconstruction errors. In particular, MuTGN is (a) \\emph{temporally and structurally aware}: it can assess whether any segment of an attributed temporal graph is dynamically and/or topologically abnormal; (b) \\emph{aggregation-free}: it is designed to operate directly on highly sparse temporal graphs without requiring time aggregates to densify graph snapshots; (c) \\emph{efficient}: for a window containing $N$ nodes, $K$ timestamps, $M_A$ observed time-stamped edges, and $M_X$ observed time-node feature vectors, its inference time complexity is $\\mathcal{O}(K + N + M_A + M_X)$; and (d) \\emph{effective}: it significantly outperforms state-of-the-art alternatives in detecting a broad range of injected anomalies and successfully detects a real-world Internet outage.",
+        "authors": [
+          "Maryam Rahmani",
+          "Claire Guilloteau",
+          "Esteban Bautista"
+        ],
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "cs.SI"
+        ],
+        "published": "2026-11-30T14:10:55Z",
+        "url": "https://arxiv.org/abs/2611.41244",
+        "pdf_url": "https://arxiv.org/pdf/2611.41244"
+      },
+      "lexical_score": 27.467,
+      "review": {
+        "score": 6,
+        "title_translated": "MuTGN：基于多线性张量自编码器的时序图异常检测",
+        "tldr": "提出基于张量自编码器的窗口级时序图异常检测方法 MuTGN，在重建误差框架下同时建模图拓扑与节点属性的时序演化。",
+        "method": "利用多线性代数把带属性的时序图整个窗口映射为紧凑的潜在核心张量，再从中重建图结构与随时间变化的节点属性；在正常数据上训练，以重建误差高的窗口作为异常。",
+        "findings": "在多种注入异常上显著优于现有方法，并成功检测到一次真实互联网中断；推理时间复杂度为 O(K + N + M_A + M_X)，可直接处理高度稀疏的时序图而无需时间聚合。",
+        "why_relevant": "同属时序图上的异常检测，其窗口级异常、无聚合设计和重建误差范式可作为溯源图 APT 检测与时序图模型评测的旁证参考，但不涉及 TGAT/TGN 等时序图神经网络的编码与记忆机制。",
+        "tags": [
+          "时序图异常检测",
+          "张量自编码器",
+          "窗口级异常",
+          "图表示学习"
+        ]
+      }
+    }
+  ]
+}
