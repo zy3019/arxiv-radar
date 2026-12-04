@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-04",
+  "fetched": 332,
+  "matched": 145,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.03557",
+        "title": "Living-off-the-Agent: Enforcing MCP-to-Kernel Capability Boundaries",
+        "abstract": "Autonomous coding agents connected via the Model Context Protocol (MCP) routinely spawn shells, run test suites, edit configuration files, and open network sockets, making normal software engineering look like post-exploitation activity to Endpoint Detection and Response (EDR) tools. We formalize Living-off-the-Agent (LotA) compromises and establish a clear boundary between Class-I cross-boundary attacks (ungrounded secret reads, persistence writes, asynchronous child or IPC escapes, and dormant rule triggers observable at the OS and protocol layers) and Class-II in-envelope semantic attacks (logic bugs in authorized files and data piggybacking over approved endpoints). We present LotAGuard, a sub-millisecond cross-layer runtime monitor for Linux eBPF and Windows Sysmon/ETW built around three mechanisms: (1) incarnation-safe, memory-bounded causal attribution linking MCP tool calls to OS process trees across post-response escapes, rapid PID recycling, deferred server tasks, and multi-week uptime, paired with rarity-weighted contracts and three-tier dispositions; (2) hunk-blame differential lineage tracking persistent rule files (CLAUDE.md, .cursorrules) without taint explosion; and (3) task-level evaluation avoiding paired-OS pseudo-replication. Across verbatim AgentDojo and InjecAgent benchmarks, LotAGuard detects all Class-I attacks (16/16) with zero false positives while leaving Class-II semantic edits (0/4) outside its OS envelope by design. Across 100 SWE-bench Verified engineering tasks, LotAGuard incurs zero blocking false positives and 1% step-up prompts, keeps resident state under 15 KB over a 14-day soak, and substantially outperforms signature EDR, whole-graph provenance, and argument-only guards on real open-source repositories, while delineating where cross-session flow gates and code-diff review are required for adaptive semantic evasions.",
+        "authors": [
+          "Jeremy Canale",
+          "Fabien Soulis"
+        ],
+        "categories": [
+          "cs.CR",
+          "cs.AI"
+        ],
+        "published": "2026-12-02T10:11:34Z",
+        "url": "https://arxiv.org/abs/2612.03557",
+        "pdf_url": "https://arxiv.org/pdf/2612.03557"
+      },
+      "lexical_score": 18.162,
+      "review": {
+        "score": 6,
+        "title_translated": "Living-off-the-Agent：强制 MCP 到内核的能力边界",
+        "tldr": "论文形式化 MCP 编码代理的 Living-off-the-Agent 攻击，并给出跨层运行时监控 LotAGuard，把代理的工具调用与操作系统进程树做因果归因。",
+        "method": "在 Linux eBPF 与 Windows Sysmon/ETW 上构建亚毫秒级监控，用带重生安全与内存上限的因果归因把 MCP 工具调用关联到进程树，并对 CLAUDE.md 等持久规则文件做 hunk-blame 差分血缘跟踪。",
+        "findings": "在 AgentDojo 与 InjecAgent 上检出全部 16/16 的 Class-I 攻击且零误报，Class-II 语义攻击（0/4）按设计不在其 OS 范围内；100 个 SWE-bench Verified 任务上无误阻断误报、仅 1% 升级提示，14 天运行常驻内存低于 15 KB，并优于签名式 EDR、全图溯源和仅参数检查的防护。",
+        "why_relevant": "它讨论代理行为在主机审计与溯源层面的归因和告警，与基于溯源图的入侵检测和日志异常检测相邻，但不涉及图神经网络或 TGAT/TGN 一类时序图模型。",
+        "tags": [
+          "溯源归因",
+          "eBPF",
+          "MCP 安全",
+          "运行时监控"
+        ]
+      }
+    },
+    {
+      "paper": {
+        "id": "2612.04258",
+        "title": "Superlog Photon 1.0: Matching Frontier LLM Accuracy in Log Anomaly Detection at 65,000x Lower Latency on CPU",
+        "abstract": "As AI-assisted development accelerates code churn, log templates and failure modes evolve too quickly for supervised anomaly detectors, which break down on unseen systems. 7B-8B LLM-based detectors transfer better but are too slow and expensive to run on GPUs over high-volume log streams, and existing cross-system methods rely on offline warm-up splits rather than adapting live. Meanwhile, LLM agents can now act as automated alert investigators that return triage feedback online, letting a fast CPU first-stage model catch novel faults from day one while keeping investigator calls low. We present Superlog Photon 1.0 (Photon), a CPU-first log anomaly detection model built for this two-stage triage loop on unseen systems with no offline warm-up. Photon pairs a compact 33.4M-parameter text encoder for zero-shot scoring with lightweight online adaptation from investigator feedback and simple window-level signals. Evaluated online from the first log line across 29.7 million log lines from four unseen systems (BGL, Liberty, Spirit, Thunderbird), with each model trained only on the other three, Photon achieves 0.9894 Mean F1 (0.9871 +/- 0.0018 across 3 seeds), 0.9813 Mean Recall, and 0.23% mean window false discovery rate, at 0.068-0.103 ms per 100-line window on a single CPU core (10x-85x faster than LSTM/MoE baselines). Versus escalating every unseen template to an investigator, Photon cuts calls 39.5x (6,011 to 152, filtering 98.3% of benign templates); versus Claude Opus with verdict caching, it matches F1 (0.9894 vs. 0.9893) with 3.65x fewer investigator calls and 65,700x lower steady-state per-window latency. On identical chronological 50/50 splits, Photon reaches 0.9809 Mean F1 (0.63% FDR) at a 1% query budget and 0.9824 at 2%, outperforming reproduced LogMoE (0.4747 at 1%) and LogAction (0.8568 at 2%), and achieves 0.9800 F1 (0.20% FDR) on the LogAction 20-line BGL split.",
+        "authors": [
+          "Arseniy Shishaev",
+          "Nicolò Magnante"
+        ],
+        "categories": [
+          "cs.LG"
+        ],
+        "published": "2026-12-02T18:02:05Z",
+        "url": "https://arxiv.org/abs/2612.04258",
+        "pdf_url": "https://arxiv.org/pdf/2612.04258"
+      },
+      "lexical_score": 17.94,
+      "review": {
+        "score": 6,
+        "title_translated": "Superlog Photon 1.0：在 CPU 上以 65,000 倍更低的延迟达到前沿 LLM 的日志异常检测精度",
+        "tldr": "提出一个 CPU 优先的轻量日志异常检测模型 Photon，用小型文本编码器做零样本打分，结合在线自适应与 LLM 侦察代理的两阶段分诊，在未见系统上从头在线检测异常。",
+        "method": "33.4M 参数文本编码器做零样本评分，配合来自侦察代理反馈和窗口级信号的轻量在线适应；两阶段结构中由 CPU 一阶段模型过滤大部分良性模板，仅少量升级给 LLM 代理裁决。",
+        "findings": "在四个未见系统的 2970 万条日志上在线评测，Photon 取得 0.9894 平均 F1（3 个种子 ±0.0018）、0.9813 平均召回和 0.23% 窗口误报率，每 100 行窗口单核耗时 0.068–0.103 ms；相比全部升级给侦察代理，调用量减少 39.5 倍，相比 Claude Opus 加判定缓存，F1 持平（0.9894 对 0.9893）而每窗口稳态延迟低 65,700 倍。",
+        "why_relevant": "属于日志异常检测与跨系统泛化方向，是该研究者关心的评测与基准问题的相关背景，但不涉及溯源图或时序图神经网络。",
+        "tags": [
+          "日志异常检测",
+          "在线自适应",
+          "LLM 代理",
+          "基准评测"
+        ]
+      }
+    }
+  ]
+}
