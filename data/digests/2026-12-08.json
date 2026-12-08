@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-08",
+  "fetched": 625,
+  "matched": 228,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.11099",
+        "title": "Dynamic Feedback-Guided Anomaly Detection under Adaptive Threats",
+        "abstract": "Rare attacks hide among large volumes of benign activity, and analysts can inspect only a short queue of alerts. Adaptive attacker--defender loops are a natural way to stress-test anomaly rankers in this setting, but a rising detection curve may reflect a stronger defender, a weaker generator, or feedback that was never inspected. We formulate an oracle-mediated Red Queen loop: an oracle mixes generated anomalies into benign batches and reveals labels only for the defender's top-$k$ records. The generator never sees labels; it receives a compressed summary of missed positives and a surrogate of the defender's post-feedback scores, which reflect confirmed labels only indirectly. The defender learns ensemble weights over fixed detectors and reranks by similarity to confirmed threats. Across eleven provenance, network and tabular datasets, three generators and five seeds, we run 2{,}805 matched runs in three studies: frozen-component controls, single-detector and ablation conditions, and a held-out evaluation on real anomalies the loop never sees. Generator adaptation evades fixed defenders, lowering inspection recall in 19 of 33 settings. Ensemble-weight learning never reduces recall: it improves it in 11 settings on identical payloads and in 21 against adaptive generators. Similarity reranking helps modestly, and the ensemble is outperformed by its own autoencoder in 20 settings. On held-out real anomalies the full loop improves ranking on three datasets (AUC 0.65 to 0.86 on aPascal, 0.73 to 0.87 on CICIoMT2024), has no clear effect on six, is mixed on CelebA-bald, and hurts on Covertype, whose real attacks duplicate benign records. Transfer from simulated to real attacks is therefore dataset-dependent.",
+        "authors": [
+          "Ahamed Foisal",
+          "Mohamad Altrabulsi",
+          "Asif Tauhid",
+          "Sidahmed Benabderrahmane",
+          "Petko Valtchev",
+          "Talal Rahwan"
+        ],
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "published": "2026-12-07T13:49:20Z",
+        "url": "https://arxiv.org/abs/2612.11099",
+        "pdf_url": "https://arxiv.org/pdf/2612.11099"
+      },
+      "lexical_score": 25.037,
+      "review": {
+        "score": 7,
+        "title_translated": "自适应威胁下动态反馈引导的异常检测",
+        "tldr": "该论文构建了一个由 oracle 中介的 Red Queen 攻防循环，用来压测异常排序器，并在 11 个溯源图、网络和表格数据集上系统评估防御方集成学习与相似度重排序的效果。",
+        "method": "oracle 将生成的异常混入正常批次，只向防御方公开其 top-k 记录的标签；生成器看不到标签，只收到漏检正例的压缩摘要和防御方反馈后分数的代理信号；防御方学习固定检测器的集成权重，并按与已确认威胁的相似度重排序。",
+        "findings": "在 2805 组匹配运行中，生成器自适应在 33 个设置中的 19 个降低了检查召回率；集成权重学习从不降低召回率，在相同载荷的 11 个设置和对抗自适应生成器的 21 个设置中提升召回率；相似度重排序帮助有限，20 个设置中集成模型被其自身自编码器超越；迁移到真实异常时效果依赖数据集，在 aPascal 上 AUC 从 0.65 提升到 0.86、在 CICIoMT2024 上从 0.73 提升到 0.87，在六个数据集上无明显影响，在 Covertype 上变差。",
+        "why_relevant": "该论文直接涉及基于溯源图的异常检测、攻防对抗式评测与基准问题，与研究者关注的评测方法和数据集质量议题高度契合。",
+        "tags": [
+          "溯源图异常检测",
+          "对抗评测",
+          "Red Queen 循环",
+          "基准与数据集"
+        ]
+      }
+    },
+    {
+      "paper": {
+        "id": "2612.10484",
+        "title": "IoT-PRISM: CICIoT2023, CICIoMT2024 and CIC IIoT 2025 Rebuilt from Their Packet Captures, with Sender-Derived Labels, Leakage-Controlled Splits and Flow Features for Intrusion Detection",
+        "abstract": "CICIoT2023, CICIoMT2024 and CIC IIoT 2025 are widely used intrusion detection benchmarks for IoT, medical-IoT and industrial-IoT networks. The published features of CICIoT2023 and CICIoMT2024 suffer from inaccurate traffic labelling, data leakage and limited feature representation. This work rebuilds the three datasets from their packet captures (4,482,456,728, 687,226,201 and 488,163,230 packets) using a unified extractor and releases them as IoT-PRISM, with four contributions. (1) Labels: each one-second bidirectional flow record carries a rule-derived reference label, preserves the original capture label and distinguishes ordinary traffic from attack traffic. (2) Leakage: fixed temporal splits with state-reset gaps prevent record, flow and historical context overlap. (3) Features: 209 documented features in eight groups describe each record and its 10-60 s context. A weighted audit of 782 sampled records by language-model reviewers confirms more than 99.99% of attack-labelled records and at least 98.2% of reference-benign records. (4) Combination: the three datasets share a unified feature schema and attack nomenclature. On CICIoMT2024, correcting labels reduces the benign false-positive rate from 8.11% to 0.36%, while the flow features improve category macro F1 from 0.770 to 0.920. IoT-PRISM (release 1.3) contains 27,780,501, 2,177,296 and 11,149,118 flow records, alongside corrected window records and sampling frames. Five benchmark tasks with reference results are provided. These datasets support controlled detector comparisons on laboratory traffic rather than claims of performance in deployed networks.",
+        "authors": [
+          "Hassan N. Noura",
+          "Ola Salman"
+        ],
+        "categories": [
+          "cs.CR"
+        ],
+        "published": "2026-12-07T07:18:10Z",
+        "url": "https://arxiv.org/abs/2612.10484",
+        "pdf_url": "https://arxiv.org/pdf/2612.10484"
+      },
+      "lexical_score": 20.347,
+      "review": {
+        "score": 7,
+        "title_translated": "IoT-PRISM：从数据包捕获重建 CICIoT2023、CICIoMT2024 和 CIC IIoT 2025，含发送方派生标签、防泄漏划分与入侵检测流特征",
+        "tldr": "该论文从原始 pcap 重建三个 CIC 物联网入侵检测数据集，修正标签错误、消除数据泄漏并提供统一特征，作为 IoT-PRISM 发布。",
+        "method": "用统一提取器从 4,482,456,728、687,226,201 和 488,163,230 个数据包中重建三个数据集，为每条 1 秒双向流记录提供规则派生的参考标签并保留原始标签，采用带状态重置间隔的固定时间划分，提供 209 个分为八组的特征描述记录及其 10–60 s 上下文。",
+        "findings": "对 782 条抽样记录的加权审计中，语言模型审阅者确认超过 99.99% 的攻击标签记录和至少 98.2% 的参考良性记录正确；在 CICIoMT2024 上，修正标签使良性误报率从 8.11% 降至 0.36%，流特征使类别 macro F1 从 0.770 提升到 0.920。发布版本含 27,780,501、2,177,296 和 11,149,118 条流记录及五个基准任务的参考结果。",
+        "why_relevant": "该工作直接回应研究者关注的入侵检测数据集标注与基准问题（类似 DARPA TC、OpTC 的标注质量讨论），提供防泄漏划分与可复现基准，但面向流量特征而非溯源图与时序图神经网络。",
+        "tags": [
+          "入侵检测数据集",
+          "数据泄漏",
+          "基准评测",
+          "IoT 安全"
+        ]
+      }
+    }
+  ]
+}
