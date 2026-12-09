@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-09",
+  "fetched": 285,
+  "matched": 107,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.12181",
+        "title": "PIDSBench: Towards Solid Ground for Evaluating Provenance-based Intrusion Detection",
+        "abstract": "Provenance-based intrusion detection has become an active research area in response to Advanced Persistent Threats (APTs). However, current evaluation practices and datasets can lead to misleading assessments of detection performance. We systematically investigate these problems and develop a new evaluation methodology and benchmark to address them. On the evaluation side, ground-truth annotation has been opaque, inconsistent, and coarse-grained, and conventional detection metrics fail to capture how early attacks are detected and which TTPs are covered. On the dataset side, our analysis of the widely used DARPA Engagement 3 datasets reveals two limitations. First, attacks and benign activity are separable by a context-free lookup table over single events. Second, attack activity is temporally concentrated. To address the annotation and metric problems, we introduce a layered attack annotation methodology to provide reproducible ground truth at multiple levels, and two new metrics, Time-weighted Entity Detection Precision (TW-EDP) and TTP Detection Precision (TTPDP), to evaluate early detection and TTP coverage. To address the dataset limitations, we propose PIDSBENCH, a framework for building PIDS benchmarks. PIDSBENCH uses an LLM computer-use agent to simulate normal users, generating diverse benign activity that changes from day to day. It also records detailed attack execution information, enabling rigorous ground-truth annotation and the proposed metrics. Moreover, PIDSBENCH records every scenario so that it can be replayed and modified, enabling controlled experiments that static datasets do not support. We build and release a dataset with PIDSBENCH, and our experiments with two state-of-the-art PIDSs show that a single-event shortcut in DARPA E3 largely disappears in our datasets, and that how detectors compare depends on the benign scenario.",
+        "authors": [
+          "Lingzhi Wang"
+        ],
+        "categories": [
+          "cs.CR"
+        ],
+        "published": "2026-12-07T22:56:10Z",
+        "url": "https://arxiv.org/abs/2612.12181",
+        "pdf_url": "https://arxiv.org/pdf/2612.12181"
+      },
+      "lexical_score": 48.649,
+      "review": {
+        "score": 10,
+        "title_translated": "PIDSBench：为基于溯源图的入侵检测评估奠定坚实基础",
+        "tldr": "该文系统分析基于溯源图入侵检测的评测标注与数据集缺陷，提出分层攻击标注方法和新指标 TW-EDP、TTPDP，并用 LLM 计算机使用代理构建可重放可修改的基准框架，发布新数据集。",
+        "method": "分析 DARPA Engagement 3 数据集的可分性捷径与攻击时间集中问题；提出分层攻击标注方法及两个新指标 Time-weighted Entity Detection Precision 与 TTP Detection Precision；构建 PIDSBENCH 框架，用 LLM 代理模拟日常变化的正常用户行为，并记录完整攻击执行信息以支持可重放实验。",
+        "findings": "构建并发布配套数据集；在两个最先进 PIDS 上的实验显示，DARPA E3 中存在的单事件捷径在新数据集中基本消失，且检测器之间的优劣比较结果取决于所采用正常场景。",
+        "why_relevant": "直接针对该研究者关心的溯源图入侵检测评测方法、DARPA TC/OpTC 类数据集标注与基准问题，并开源可复现，属必读的基准类工作。",
+        "tags": [
+          "溯源图入侵检测",
+          "评测基准",
+          "数据集质量",
+          "APT 检测"
+        ]
+      }
+    },
+    {
+      "paper": {
+        "id": "2612.12931",
+        "title": "flowlint: Auditing network intrusion detection datasets from the feature table alone",
+        "abstract": "Intrusion detection research relies on a few public flow datasets, most produced by some version of CICFlowMeter. The extractor, its version and settings are rarely stated, yet each version's faults change what the columns mean, and users usually have only the released feature table. If a fault's rows follow the labels, a classifier can learn how the traffic was captured and extracted instead of the attack. I present flowlint, a linter that tells from the feature table alone which extractor family produced a dataset, which capture and extractor faults affected how many rows, and how the file was handled afterwards, such as a spreadsheet re-save. On synthetic flows with one known fault each, eight extractor builds gave the predicted verdicts in all 112 cells. On CIC-IDS2017, flowlint's count of split-off connection endings is within 0.02% of the rows a published re-extraction removed. In a registered analysis of seven public datasets, rows from extractor faults follow the labels in 15 of 17 dataset-flag pairs. In the corrected CIC-IDS2017, packets longer than an Ethernet frame appear in 99.98% of the DoS Hulk and DDoS rows and 12.5% of the benign ones, so one column nearly separates those attacks by capture setup. Public NTLFlowLyzer code, with one line re-enabled, reproduces BCCC-CIC-IDS2017's 2.4 million rows, its doubled web-attack connections included. The checks tell dataset users what to fix or drop, and give authors a reason to publish the extractor, its version and settings.",
+        "authors": [
+          "Pekka Pietikäinen"
+        ],
+        "categories": [
+          "cs.CR",
+          "cs.NI"
+        ],
+        "published": "2026-12-08T11:03:01Z",
+        "url": "https://arxiv.org/abs/2612.12931",
+        "pdf_url": "https://arxiv.org/pdf/2612.12931"
+      },
+      "lexical_score": 14.873,
+      "review": {
+        "score": 6,
+        "title_translated": "flowlint：仅凭特征表审计网络入侵检测数据集",
+        "tldr": "flowlint 提出一个仅依赖已发布特征表就能识别数据集由哪个流量特征提取器系列生成、哪些采集与提取缺陷影响多少行、以及文件后续如何处理（如表格软件重存）的审计工具，目的是防止分类器学到采集与提取伪影而非攻击本身。",
+        "method": "它作为一个 linter，基于特征表推断提取器家族与缺陷；在每例注入一个已知缺陷的合成流量上测试八种提取器构建，并在 CIC-IDS2017 上与已发表的重新提取结果对比，还对七个公开数据集做注册分析。",
+        "findings": "在 112 个合成单元格中八种构建全部给出预期判定；在 CIC-IDS2017 上其对被拆分连接结尾的计数与已发表重新提取所移除的行数相差在 0.02% 以内；在七数据集注册分析中 17 个数据集-标志对里有 15 个显示缺陷行与标签相关；修正后的 CIC-IDS2017 中超过以太网帧长的包出现在 99.98% 的 DoS Hulk 与 DDoS 行以及 12.5% 的良性行中。",
+        "why_relevant": "该工作直接针对研究者关心的入侵检测数据集质量与评测基准问题（如 DARPA TC、OpTC 之外的流量数据集标注缺陷），揭示了标签与采集伪影相关这一会影响基于日志/流数据的检测评测的问题。",
+        "tags": [
+          "数据集审计",
+          "入侵检测评测",
+          "CICFlowMeter",
+          "基准质量"
+        ]
+      }
+    }
+  ]
+}
