@@ -23,9 +23,15 @@ log = logging.getLogger(__name__)
 
 API_URL = "https://export.arxiv.org/api/query"
 USER_AGENT = f"arxiv-radar/{__version__}"
-PAGE_SIZE = 200
+# Fewer, larger pages mean fewer chances to be rate limited. arXiv allows up to 2000.
+PAGE_SIZE = 500
 REQUEST_INTERVAL = 3.0
-MAX_ATTEMPTS = 4
+# arXiv rate limits shared addresses such as GitHub's runners with HTTP 429, sometimes for
+# minutes, so back off for up to about seven minutes in all before failing the run.
+MAX_ATTEMPTS = 6
+RETRY_BASE = 15.0
+RETRY_CAP = 180.0
+MAX_RETRY_AFTER = 600.0
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -79,6 +85,19 @@ def parse_feed(xml: bytes) -> tuple[list[Paper], int]:
     return papers, total
 
 
+def _retry_delay(attempt: int, error: Exception | None) -> float:
+    """Seconds to wait before retry number `attempt` (1-based)."""
+    delay = min(RETRY_BASE * 2 ** (attempt - 1), RETRY_CAP)
+    headers = getattr(error, "headers", None)
+    retry_after = headers.get("Retry-After") if headers is not None else None
+    try:
+        # The header can also hold an HTTP date; arXiv sends seconds when it sends one.
+        delay = max(delay, min(float(retry_after), MAX_RETRY_AFTER))
+    except (TypeError, ValueError):
+        pass
+    return delay
+
+
 def _http_get(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=60) as response:
@@ -103,15 +122,25 @@ def _fetch_page(
     )
     url = f"{API_URL}?{params}"
     failure = "no attempt made"
+    last_error: Exception | None = None
     for attempt in range(MAX_ATTEMPTS):
         if attempt:
-            sleep(REQUEST_INTERVAL * 2**attempt)
+            delay = _retry_delay(attempt, last_error)
+            log.warning(
+                "arXiv request failed (%s), attempt %d of %d; retrying in %.0f s",
+                failure,
+                attempt,
+                MAX_ATTEMPTS,
+                delay,
+            )
+            sleep(delay)
+        last_error = None
         try:
             papers, total = parse_feed(get(url))
         except urllib.error.HTTPError as error:
             if error.code not in RETRYABLE_STATUS:
                 raise ArxivError(f"arXiv API returned HTTP {error.code}") from error
-            failure = f"HTTP {error.code}"
+            failure, last_error = f"HTTP {error.code}", error
         except (urllib.error.URLError, TimeoutError) as error:
             failure = str(error)
         else:
@@ -119,7 +148,6 @@ def _fetch_page(
             if papers or start >= total:
                 return papers
             failure = "empty page"
-        log.warning("arXiv request failed (%s), attempt %d", failure, attempt + 1)
     raise ArxivError(f"arXiv API failed after {MAX_ATTEMPTS} attempts: {failure}")
 
 

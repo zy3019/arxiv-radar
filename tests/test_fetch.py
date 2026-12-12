@@ -4,7 +4,14 @@ import urllib.parse
 
 import pytest
 
-from arxiv_radar.fetch import PAGE_SIZE, ArxivError, fetch_recent, parse_feed
+from arxiv_radar.fetch import (
+    MAX_ATTEMPTS,
+    MAX_RETRY_AFTER,
+    PAGE_SIZE,
+    ArxivError,
+    fetch_recent,
+    parse_feed,
+)
 
 UTC = dt.timezone.utc
 
@@ -118,12 +125,44 @@ def test_fetch_recent_retries_transient_failures():
 
 
 def test_fetch_recent_gives_up_after_repeated_failures():
+    calls = []
+    sleeps = []
+
     def get(url):
-        raise urllib.error.HTTPError("url", 503, "busy", None, None)
+        calls.append(url)
+        raise urllib.error.HTTPError("url", 429, "slow down", None, None)
 
     since = dt.datetime(2026, 1, 1, tzinfo=UTC)
-    with pytest.raises(ArxivError, match="HTTP 503"):
-        fetch_recent(["cs.CL"], since, 100, get=get, sleep=lambda _: None)
+    with pytest.raises(ArxivError, match="HTTP 429"):
+        fetch_recent(["cs.CL"], since, 100, get=get, sleep=sleeps.append)
+
+    assert len(calls) == MAX_ATTEMPTS
+    # Waits double up to a cap, about seven minutes in all.
+    assert sleeps == [15, 30, 60, 120, 180]
+
+
+@pytest.mark.parametrize(
+    ("retry_after", "wait"),
+    [("90", 90), ("5", 15), ("100000", MAX_RETRY_AFTER), ("Wed, 21 Oct 2026 07:28:00 GMT", 15)],
+)
+def test_fetch_recent_honours_retry_after(retry_after, wait):
+    replies = [
+        urllib.error.HTTPError("url", 429, "slow down", {"Retry-After": retry_after}, None),
+        feed(entry("2611.00001v1")),
+    ]
+    sleeps = []
+
+    def get(url):
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    since = dt.datetime(2026, 1, 1, tzinfo=UTC)
+    papers = fetch_recent(["cs.CL"], since, 100, get=get, sleep=sleeps.append)
+
+    assert [paper.id for paper in papers] == ["2611.00001"]
+    assert sleeps == [wait]
 
 
 def test_fetch_recent_does_not_retry_client_errors():
