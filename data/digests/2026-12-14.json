@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-14",
+  "fetched": 504,
+  "matched": 201,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.17030",
+        "title": "CAST: Composable Attack Scenarios with Traceable Labels",
+        "abstract": "Intrusion detection research depends on datasets whose environments, activities, telemetry, and labels are costly to revise once released: flawed designs cannot be regenerated under corrected conditions, alternative benign and attacker behaviours cannot be explored, and ground truth derived from incomplete attack reports diverges across studies. We advocate providing dataset users with experiment control: the ability to revise how a dataset is generated and examine how its ground truth is derived. In particular, we present CAST, a dataset generation framework that provides experiment control. CAST assembles machines, networks, and monitors into scenarios which coordinate a broad range of realistic benign and malicious behaviors. Each behavior yields a time-bounded input/output record from which explicit labeling strategies derive labels that can be inspected, reproduced, and revised without re-running the experiment. We contribute two novel labeled datasets and the scenarios used to generate them, one for Linux and one for Windows. Both scenarios use the same benign workload design and implement four attacks including a noisy automated campaign, a stealthy intrusion, and a mimicry-based evasive attack. We use these datasets to benchmark four recent Provenance-based Intrusion Detection Systems (PIDSs) across the eight attacks. Results show that although the ROC-AUC of these systems is generally above 90%, they suffer from low PR-AUC 0%-50% and an average ADP of 25%. As a consequence, detecting some of these attacks would leave analysts with many false alarms to investigate. The use of CAST to build differentiated attacks against the same benign baseline made it possible to reveal these blind spots in model generalization.",
+        "authors": [
+          "Abdullah Aldaihan",
+          "Shubh Sinhal",
+          "Fahad Alotaibi",
+          "Sergio Maffeis"
+        ],
+        "categories": [
+          "cs.CR"
+        ],
+        "published": "2026-12-10T16:18:43Z",
+        "url": "https://arxiv.org/abs/2612.17030",
+        "pdf_url": "https://arxiv.org/pdf/2612.17030"
+      },
+      "lexical_score": 16.844,
+      "review": {
+        "score": 9,
+        "title_translated": "CAST：带可追溯标签的可组合攻击场景",
+        "tldr": "该论文提出数据集生成框架 CAST，通过将机器、网络和监控器组合成可控制的攻击场景并支持可检视、可修订的显式标注策略，生成 Linux 与 Windows 两套带标签数据集，并据此评测四个基于溯源图的入侵检测系统。",
+        "method": "CAST 把机器、网络和监控器组装成场景，协调多种真实良性行为与恶意行为；每个行为产出有时间边界的输入/输出记录，再由显式标注策略导出可检查、可复现且无需重跑实验即可修改的标签。",
+        "findings": "作者贡献了 Linux 与 Windows 两个新标注数据集及其生成场景，两者采用相同的良性工作负载设计并实现四种攻击（含噪声化自动攻击、隐蔽入侵与模仿式规避攻击）。在八个攻击上评测四个近期 PIDS 显示，ROC-AUC 普遍高于 90%，但 PR-AUC 仅 0%–50%，平均 ADP 为 25%，意味着部分攻击的检测会给分析员留下大量误报。",
+        "why_relevant": "该工作直接针对溯源图入侵检测的数据集质量与基准评测问题（如 ground truth 推导不一致、场景不可重生成），并给出跨系统、跨攻击类型的同基线对比评测，与研究者对 OpTC/TC 类数据集与评测方法的关注高度契合。",
+        "tags": [
+          "溯源图入侵检测",
+          "数据集构建",
+          "基准评测",
+          "标签可追溯性"
+        ]
+      }
+    }
+  ]
+}
