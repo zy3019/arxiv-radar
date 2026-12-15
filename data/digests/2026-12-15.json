@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-15",
+  "fetched": 569,
+  "matched": 217,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.22030",
+        "title": "Beyond Pooled AUC: Diagnosing Label Circularity, Background Dilution, and Low-FPR Calibration Collapse in LOTL Telemetry",
+        "abstract": "Living-off-the-land (LOTL) attacks abuse native utilities (e.g., powershell.exe, bitsadmin.exe), making them lexically similar to routine administration. Detectors evaluated on public replay captures using randomized splits and pooled ROC-AUC often appear accurate while failing under deployment constraints. We present an empirical audit across an 82,243-event Windows Sysmon/Security replay corpus (213 matched pairs, 81,817 background events) and an independent DARPA OpTC host-attribution benchmark ($n=820$ deduplicated process-creation events across three campaigns). Our experiments isolate four evaluation failure modes. First, heuristic labeling reproduces 213/213 positives with zero negative matches; a blinded two-annotator 100-event audit ($κ=0.634$ three-class; $κ=0.968$ binary-decided) contradicts legacy labels on 29/76 unanimous items, judging 60.0% (24/40) of legacy positives benign and 13.9% (5/36) of legacy negatives malicious. Second, matching split sizes exactly across five seeds still yields $0.989 \\pm 0.004$ ROC-AUC vs. $0.769$ under host-grouped evaluation, showing host/source leakage--not sample size--drives inflated scores. Third, background events dilute lookalike errors: at a 1% validation budget, TF-IDF flags 50.5% (49/97) of paired hard negatives vs. 0.55% of background events, and payload-only grouped recall collapses to zero because the validation threshold ($0.931$) exceeds the max test score ($0.923$). Fourth, 1,404 SigmaHQ rules (pySigma) achieve a 0.036% negative flag rate and 19.8% legacy recall, excelling on obfuscated scripts (72.7%-100%) while missing process-lineage (2.0%) and access-mask (13.3%) attacks. On DARPA OpTC, frozen Qwen3-Embedding-0.6B ($0.841$ macro-mean AUC) and TF-IDF ($0.816$) outperform BGE-small ($0.781$) and SecBERT ($0.652$), yet SecBERT drops to chance ($0.500$) against same-host pre-attack controls.",
+        "authors": [
+          "Vignesh Kondeti",
+          "Niruban R",
+          "Krishna Gupta"
+        ],
+        "categories": [
+          "cs.CR",
+          "cs.AI"
+        ],
+        "published": "2026-12-14T11:34:24Z",
+        "url": "https://arxiv.org/abs/2612.22030",
+        "pdf_url": "https://arxiv.org/pdf/2612.22030"
+      },
+      "lexical_score": 17.974,
+      "review": {
+        "score": 8,
+        "title_translated": "超越池化 AUC：诊断 LOTL 遥测中的标签循环性、背景稀释与低误报率校准崩溃",
+        "tldr": "该论文对 LOTL 攻击检测的评测方法做实证审计，揭示随机划分下的池化 ROC-AUC 因标签循环、主机泄漏、背景稀释与低 FPR 校准失效而严重高估检测能力。",
+        "method": "在 82,243 条 Windows Sysmon/Security 回放事件（213 组匹配对与 81,817 条背景事件）及 DARPA OpTC 主机归因基准（820 条去重进程创建事件）上，对比随机划分与按主机分组划分，并进行双标注者盲审、硬负例与背景稀释实验、SigmaHQ 规则评估以及多种嵌入模型对比。",
+        "findings": "启发式标签与盲审在 29/76 条一致判定条目上相冲突（判 60.0% 的旧正例为良性）；匹配样本量后随机划分仍达 0.989±0.004 ROC-AUC，按主机分组则降至 0.769；1% 验证预算下 TF-IDF 命中 50.5% 的配对硬负例而仅标记 0.55% 背景事件，payload-only 分组召回坍塌为零；1,404 条 SigmaHQ 规则负例标记率 0.036%、旧标签召回 19.8%，在进程血缘（2.0%）与访问掩码（13.3%）攻击上失效；在 OpTC 上 Qwen3-Embedding-0.6B（0.841）与 TF-IDF（0.816）优于 BGE-small（0.781）和 SecBERT（0.652），而 SecBERT 对同主机攻击前对照降至随机水平。",
+        "why_relevant": "该工作直接针对入侵检测基准与评测方法质量问题（DARPA OpTC 标注、指标与划分方式），与研究者关注的溯源/日志检测评测与数据集可靠性高度契合。",
+        "tags": [
+          "评测方法",
+          "DARPA OpTC",
+          "LOTL检测",
+          "基准质量"
+        ]
+      }
+    }
+  ]
+}
