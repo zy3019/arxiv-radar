@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-16",
+  "fetched": 256,
+  "matched": 107,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.23988",
+        "title": "Rethinking Capture for Security-Oriented Provenance",
+        "abstract": "Provenance supports security monitoring and forensics by capturing causal relationships between system objects and representing them as provenance graphs. On Linux, eBPF has become the preferred capture means for provenance, but key design decisions for security-oriented capture remain unsettled: i) where to capture in the kernel execution flow; ii) what kernel hooks to instrument; and iii) how to model objects as graph nodes. We analyze how these choices affect the portability, robustness, performance, and downstream usability of capture systems. We find recurring pitfalls in existing systems, such as unsound graphs due to incomplete node attributes, dangling edges, or kernel objects that cannot be uniquely identified without a patched kernel. From these findings, we derive recommendations for robustly capturing sound and concise graphs: i) capture at the Linux Security Module (LSM) interface, immune to TOCTOU attacks; ii) instrument a curated set of LSM hooks tailored to intrusion detection and forensics; and iii) version objects only on modification and identify them uniquely via an atomic UUID counter. We implement and empirically validate them in RECAP, a configurable LSM-based reference implementation instrumenting 43 LSM hooks. Against state-of-the-art baselines, our recommended design yields sound and $11$--$20\\times$ more concise graphs and improves performance by $7.6$--$13\\times$ for intrusion detection and by $4\\times$ for signature-based forensics, while reducing data loss and imposing similar or lower overhead. We release RECAP and a dataset of graphs captured by its variants and the compared systems in benign and malicious scenarios.",
+        "authors": [
+          "Paul Houssel",
+          "Omar Anser",
+          "Léo Lavaur",
+          "Nicolas Dejon",
+          "Olivier Levillain",
+          "Jérôme François"
+        ],
+        "categories": [
+          "cs.CR"
+        ],
+        "published": "2026-12-15T08:17:59Z",
+        "url": "https://arxiv.org/abs/2612.23988",
+        "pdf_url": "https://arxiv.org/pdf/2612.23988"
+      },
+      "lexical_score": 29.512,
+      "review": {
+        "score": 8,
+        "title_translated": "重新思考面向安全的溯源图采集",
+        "tldr": "分析 Linux eBPF 溯源采集在捕获位置、hook 选择和节点建模三个关键设计维度上的取舍，提出三条设计建议并实现 RECAP，显著提升溯源图的可靠性与简洁性。",
+        "method": "对比分析不同采集位置、内核 hook 选择与对象节点建模方式对溯源图可移植性、鲁棒性、性能和下游可用性的影响，并基于 Linux Security Module (LSM) 接口实现可配置的参考系统 RECAP，插桩 43 个 LSM hook。",
+        "findings": "现有系统存在图不健全（节点属性不完整、悬空边、内核对象无法唯一标识）等反复出现的问题；推荐设计相对于先进基线生成更健全且简洁 11–20 倍的图，入侵检测性能提升 7.6–13 倍、签名式取证的性能提升 4 倍，同时减少数据丢失且开销相当或更低。",
+        "why_relevant": "该工作直接关系溯源图入侵检测的数据采集与图质量，针对节点标识、悬空边等数据质量问题给出建议，并开源实现与数据集，对关注溯源图 APT 检测与数据集质量的评测研究者很有参考价值。",
+        "tags": [
+          "溯源图",
+          "eBPF",
+          "LSM",
+          "数据集"
+        ]
+      }
+    },
+    {
+      "paper": {
+        "id": "2612.24947",
+        "title": "Adaptive Agents Under Layered Defenses: A Live Empirical Study of Cyber Attacks, Detection, and Investigation",
+        "abstract": "LLM agents can now scan, exploit, and move across networks at machine speed, yet offensive and defensive systems are still evaluated separately. Attack benchmarks test undefended targets, while detection studies replay offline logs or assume full system-call capture. To observe adaptive human-agent attackers and layered enterprise defenses under production container logging, we ran a four-day live exercise on SysField with 36 vetted teams attacking 10 progressively segmented networks under five-layer passive monitoring, spanning 360 environments, 509 captured flags, and 602.2 GiB of aligned logs. Our measurements yield three main findings. First, on offense, closed frontier models did not determine winners: teams using only open-weight models placed 1st and 3rd, and model family explained just 0.02% of score variance. Progress in segmented networks depended instead on how teams organized their agents and whether humans supplied concrete technical hints during long stalls. Second, on defense, five simple host rules detected 94.5% of compromised environments with low false-alarm rates because segmented networks forced repeated, noisy probing, yet those rules missed most individual attack steps. Running host rules in parallel with two calibrated provenance detectors, NODLINK and KnowHow, plus cross-container connection links raised step-level recall to 77.6% and detected all seven compromised targets on an unseen five-zone enterprise network. Third, for post-alert investigation, pruning raw provenance graphs into compact subgraphs that preserve connecting processes lets an LLM reconstruct multi-zone attack paths and uncover unalerted credential theft directly from production container logs.",
+        "authors": [
+          "Jiandong Jin",
+          "Xiao Han",
+          "Hanlin Jiang",
+          "Ding Li"
+        ],
+        "categories": [
+          "cs.CR"
+        ],
+        "published": "2026-12-15T17:33:16Z",
+        "url": "https://arxiv.org/abs/2612.24947",
+        "pdf_url": "https://arxiv.org/pdf/2612.24947"
+      },
+      "lexical_score": 18.881,
+      "review": {
+        "score": 8,
+        "title_translated": "分层防御下的自适应智能体：网络攻击、检测与调查的实况实证研究",
+        "tldr": "该论文在一个为期四天、36 支队伍对抗 10 个逐级分段网络的实况演练中，同步观测了 LLM 智能体攻击行为与五层被动监控、主机规则及溯源检测器的表现。",
+        "method": "在 SysField 平台搭建 360 个环境、602.2 GiB 对齐日志的实况演练；防御侧将简单主机规则与 NODLINK、KnowHow 两个校准后的溯源检测器并行部署，并加入跨容器连接链路；调查侧将原始溯源图剪枝为保留连接进程的紧凑子图，交由 LLM 重构攻击路径。",
+        "findings": "闭环模型中仅使用开源权重模型的队伍反而取得第 1 和第 3 名，模型家族仅解释 0.02% 的得分方差；五条主机规则在低误报下检出 94.5% 的失陷环境但漏掉多数单步攻击，叠加溯源检测器与跨容器连接后步骤级召回升至 77.6%，并在未见过的五区企业网络上检出了全部七个失陷目标；剪枝后的溯源子图可让 LLM 从生产容器日志中重建跨区攻击路径并发现未被告警的凭证窃取。",
+        "why_relevant": "该文直接涉及溯源图检测器（NODLINK、KnowHow）的评测、标注与实测基准问题，以及基于溯源图的告警后调查和横向移动，与研究者关注的评测方法、数据集质量和图溯源分析高度相关。",
+        "tags": [
+          "provenance graph",
+          "入侵检测评测",
+          "APT 横向移动",
+          "LLM agent"
+        ]
+      }
+    }
+  ]
+}
