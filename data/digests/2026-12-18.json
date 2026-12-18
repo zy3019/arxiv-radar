@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-18",
+  "fetched": 313,
+  "matched": 116,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.28412",
+        "title": "Introducing SHARP: Autonomous, Host-Agnostic Behavioural Detection from Raw Endpoint Telemetry",
+        "abstract": "Cyber threat intelligence is shared at different levels of abstraction, from high-level adversary trends and techniques to specific indicators of compromise, such as file names, hashes, and IP addresses. Detection often relies on such indicators, which sit at the bottom of the Pyramid of Pain and are easily evaded by changing adversary-controlled artefacts and infrastructure. This paper presents SHARP, an autonomous system that produces behavioural detection rules, higher in the pyramid, that remain effective despite such changes. In the first of two stages, a multi-agent system investigates a compromised host using raw telemetry comprising millions of events. Without prior knowledge of the attack, the system records each finding as a behaviour, with its inferred intent and corresponding MITRE ATT&CK technique. In the second stage, a language-model component transforms each finding into a detection rule that is less dependent on specific attributes, such as exact host or file names and addresses. A deterministic validation step retains only rules that discover the attack and discards those that match activity on benign hosts. We evaluate the system using two datasets. ProvSec, a Linux exploit dataset, and DARPA OpTC, a red-team attack campaign on a Windows network. Using five language models, we generate rules from a single compromised host and evaluate each rule on that host and on host variants with modified parameters. Rules relying on exact indicators become less effective when files are renamed, whereas the generated behavioural rules remain effective across a wider range of parameter changes, and most also identify other victims of the same campaign. This preliminary work investigates an approach to generating shareable threat intelligence, with the resulting rules intended to support threat hunting and requiring further validation before fully automated deployment.",
+        "authors": [
+          "Even Eilertse",
+          "Vasileios Mavroeidis",
+          "Gudmund Grov"
+        ],
+        "categories": [
+          "cs.CR",
+          "cs.AI",
+          "cs.MA"
+        ],
+        "published": "2026-12-17T11:08:09Z",
+        "url": "https://arxiv.org/abs/2612.28412",
+        "pdf_url": "https://arxiv.org/pdf/2612.28412"
+      },
+      "lexical_score": 29.967,
+      "review": {
+        "score": 6,
+        "title_translated": "介绍 SHARP：基于原始端点遥测的自主、主机无关的行为检测",
+        "tldr": "论文提出 SHARP 系统，用多智能体方式从原始主机遥测中自主调查被入侵主机并生成行为级检测规则，在 ProvSec 和 DARPA OpTC 上验证其对文件改名等参数变化的鲁棒性。",
+        "method": "两阶段流程：第一阶段由多智能体系统在数百万条原始遥测事件中无先验地调查被入侵主机，将发现记为带推断意图和 MITRE ATT&CK 技术的“行为”；第二阶段用语言模型把每条发现转成不依赖具体主机名、文件名和地址的检测规则，并以确定性验证步骤只保留能检出攻击且不误报良性主机的规则。",
+        "findings": "在五个语言模型上实验，依赖精确指标的规则在文件被重命名后失效，而生成的行为规则在更广的参数变化范围内仍然有效，且大多数还能识别同一攻击活动的其他受害者；作者称这是初步工作，规则面向威胁狩猎、尚需进一步验证。",
+        "why_relevant": "同属基于主机审计遥测的入侵检测，且使用了研究者关心的 DARPA OpTC 数据集，但重点在 LLM 生成行为规则而非溯源图与时序图神经网络，因此只是相邻背景。",
+        "tags": [
+          "主机入侵检测",
+          "行为检测规则",
+          "LLM 智能体",
+          "DARPA OpTC"
+        ]
+      }
+    }
+  ]
+}
