@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-21",
+  "fetched": 304,
+  "matched": 125,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.29907",
+        "title": "Bounding the Illusion: A Formal and Empirical Account of Precision Inflation, Reproducibility, and Robustness in Provenance-Based Intrusion Detection",
+        "abstract": "Provenance-based intrusion detection systems often report precision above 0.90 on DARPA benchmarks. Many detectors identify attacks only after they have propagated through the system, so their alerts may point to nearby nodes rather than the attack node itself. Several studies therefore consider a detection correct if it falls within two hops of a ground-truth attack node. This paper investigates the impact of this evaluation convention on reported detection performance. We derive a distribution-free bound on precision inflation under two-hop matching: the inflation factor is always at least one, and is bounded above by the mean size of the two-hop neighborhood around a ground-truth attack node, divided by the detector's recall, with no assumption needed about how attack nodes are distributed in the graph. We also evaluate four intrusion detectors under both two-hop matching and strict node-level matching to quantify the difference between the two protocols in practice. We further examine the consistency and reproducibility of existing evaluation practices. We identify five labeling conventions that prevent direct comparisons across studies, and conduct an independent reproducibility audit of eight recent systems; none could be fully reproduced, and the obstacles fall into four categories. Finally, we assess detector robustness against attacks that preserve the intrusion itself while modifying its surrounding context. All tested detectors are vulnerable. These results highlight three limitations in provenance-based intrusion detection evaluation: metric inflation, limited reproducibility, and insufficient robustness. We introduce RIGOR, a checklist that makes these limitations explicit and supports more reliable comparisons across systems.",
+        "authors": [
+          "Oussama Benreskallah",
+          "Hamida Seba",
+          "Walid-Khaled Hidouci",
+          "Karima Amrouche"
+        ],
+        "categories": [
+          "cs.CR",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "published": "2026-12-16T10:40:11Z",
+        "url": "https://arxiv.org/abs/2612.29907",
+        "pdf_url": "https://arxiv.org/pdf/2612.29907"
+      },
+      "lexical_score": 34.899,
+      "review": {
+        "score": 9,
+        "title_translated": "限定幻象：基于溯源的入侵检测中精度膨胀、可复现性与鲁棒性的形式化与实证分析",
+        "tldr": "本文形式化并实证分析基于溯源图入侵检测评测中的二跳匹配导致的精度膨胀、复现困难与鲁棒性不足，并提出 RIGOR 检查清单。",
+        "method": "推导二跳匹配下精度膨胀的无分布假设上界（以真值攻击节点二跳邻域平均规模除以检测器召回率为上界），在 DARPA 基准上对比四款检测器的二跳与严格节点级匹配结果，开展八套近期系统的独立复现审计，并评估检测器对保留入侵但修改上下文的攻击的鲁棒性。",
+        "findings": "二跳匹配下的精度膨胀因子恒不小于 1，实证中二跳与严格匹配协议的差异显著；发现五种阻碍跨研究比较的标注约定，八套系统无一能完全复现且障碍可归为四类，所有被测检测器在上下文扰动攻击下均表现脆弱。",
+        "why_relevant": "直接针对该研究者关心的 DARPA TC/溯源入侵检测评测方法与基准质量问题，提供了精度膨胀的界、复现性审计和检查清单，属高优先级必读。",
+        "tags": [
+          "溯源图入侵检测",
+          "评测方法",
+          "可复现性",
+          "基准质量"
+        ]
+      }
+    }
+  ]
+}
