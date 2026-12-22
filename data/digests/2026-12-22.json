@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-22",
+  "fetched": 587,
+  "matched": 241,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.34696",
+        "title": "CA3: Progressive APT Investigation Using a Forensic Memory Graph",
+        "abstract": "Advanced persistent threats (APTs) pose increasing risks to information infrastructure. APT investigation systems typically follow an attack-detection-to-reconstruction pipeline. However, most of them remain sensitive to detection errors, struggle to connect temporally scattered evidence, and offer limited control over investigation under unknown attack boundaries. In this context, we present CA3, a framework for progressive APT investigation. A Collector constructs complexity-controlled provenance graphs (PGs), and a Detector supplies provisional anomaly labels and contextual evidence. CA3 organizes topology-derived communities into a forensic memory graph, preserving witnessed cross-window relations and references to archived traces. Through delayed labeling and hierarchical reasoning, a Lead agent refines the global attack backbone while an Assistant performs bounded local verification. An evidence-gated Controller validates proposed updates and governs backward expansion and stopping, reusing investigation state as earlier windows are activated. Evaluation on four DARPA E3 and E5 datasets demonstrates the benefits of investigation-time label refinement. CA3 achieves the highest node- and edge-level Jaccard scores compared to baselines and, in a conditional scope-control evaluation initialized from fixed campaign-associated seeds, accurate-stop rates of 70\\%--87\\% under blind historical access. The overhead analysis on E3-CADETS further shows that incremental FMG updates reduce cumulative processing and investigation time by 57.8\\% compared with rebuilding the FMG at each checkpoint. These results support CA3 as a promising framework for progressive APT investigation.",
+        "authors": [
+          "Yiren Chen",
+          "Xueying Han",
+          "Wentao Li",
+          "Wenhao Yan",
+          "Wei Qiao",
+          "Xinke Deng",
+          "Qiyuan Liu",
+          "Weiwei Ye",
+          "Bo Jiang",
+          "Zhigang Lu",
+          "Baoxu Liu"
+        ],
+        "categories": [
+          "cs.CR"
+        ],
+        "published": "2026-12-21T12:50:48Z",
+        "url": "https://arxiv.org/abs/2612.34696",
+        "pdf_url": "https://arxiv.org/pdf/2612.34696"
+      },
+      "lexical_score": 52.458,
+      "review": {
+        "score": 8,
+        "title_translated": "CA3：基于取证记忆图的渐进式 APT 调查",
+        "tldr": "CA3 提出一个渐进式 APT 调查框架，用复杂度可控的溯源图、取证记忆图和 Lead/Assistant 智能体完成告警修正与证据溯源，并在 DARPA E3/E5 数据集上评估。",
+        "method": "Collector 构建复杂度受控的溯源图，Detector 给出临时异常标签与上下文证据；CA3 将拓扑社区组织为取证记忆图，保留跨窗口关联与归档轨迹引用，再通过延迟标注、层次化推理以及证据门控的 Controller 控制回溯扩展与终止，并复用已有调查状态。",
+        "findings": "在四个 DARPA E3 和 E5 数据集上，CA3 的节点级与边级 Jaccard 分数高于基线；在以固定战役关联种子初始化的有条件范围控制评估中，盲历史访问下的准确停止率为 70%–87%；在 E3-CADETS 上，增量更新取证记忆图相比每检查点重建可降低 57.8% 的累计处理与调查时间。",
+        "why_relevant": "该工作直接在 DARPA E3/E5 溯源图上做 APT 检测与调查，涉及跨时间窗口证据关联、调查状态复用及评测方式，与研究者关注的溯源图 APT 检测和数据集基准问题高度相关。",
+        "tags": [
+          "APT检测",
+          "溯源图",
+          "DARPA TC",
+          "攻击调查"
+        ]
+      }
+    },
+    {
+      "paper": {
+        "id": "2612.32714",
+        "title": "Detecting Malicious Activity in the Age of Adaptive Adversaries: The Case for Invariant Evidence",
+        "abstract": "Sophisticated cyber attacks increasingly evade detection by suppressing the artifacts on which it depends. Fileless execution leaves no binary on disk, identity abuse masquerades as legitimate access, and encrypted command and control conceals payload content. However, attacks cannot suppress the system level effects required to achieve their objectives: instructions must execute, memory must change, privileges must be requested, communication must traverse network infrastructure, and persistence must modify system configuration. This systematic review of research published since 2020, organizes detection research across five observational layers: execution and process traces, memory state, identity and privilege events, network communication, and system configuration and persistence. Coverage is uneven, reflecting collection and infrastructure maturity rather than threat importance. Execution and network observables dominate, while configuration and persistence remain comparatively underexplored. No attack category is reliably detectable through a single observable class, and the collection vantage point strongly influences evasion resistance yet is rarely treated as an explicit design choice. Critically, detection remains anchored to implementation specific features of known malicious activity rather than the unavoidable system level effects. The field is thus siloed and bound to artifacts that adaptive, increasingly AI accelerated adversaries, can alter faster than trained detectors adapt. We argue instead for detection grounded in the necessary system actions of malicious activity, across observational layers.",
+        "authors": [
+          "Matthew Gaber",
+          "Krittapak Jairak",
+          "Phisitphon Pruksorranan",
+          "Somchart Fugkeaw",
+          "Mohiuddin Ahmed"
+        ],
+        "categories": [
+          "cs.CR"
+        ],
+        "published": "2026-12-20T01:39:31Z",
+        "url": "https://arxiv.org/abs/2612.32714",
+        "pdf_url": "https://arxiv.org/pdf/2612.32714"
+      },
+      "lexical_score": 8.607,
+      "review": {
+        "score": 7,
+        "title_translated": "在自适应对手时代检测恶意活动：不变证据的必要性",
+        "tldr": "这篇系统性综述梳理2020年以来按五个观测层组织的检测研究，指出现有方法仍依赖可被对手抑制的实现特定特征，主张转向基于攻击必须产生的系统级效应进行检测。",
+        "method": "对2020年以来的检测研究做系统性综述，按执行与进程轨迹、内存状态、身份与权限事件、网络通信、系统配置与持久化五个观测层归类分析，并考察采集视角对规避抵抗的影响。",
+        "findings": "各观测层覆盖不均：执行与网络观测占主导，配置与持久化研究不足；没有任何一类攻击能靠单一观测类可靠检测，而采集视角虽强烈影响规避抵抗却很少被显式设计考虑。作者据此提出跨观测层、以恶意活动不可避免的系统动作为基础的检测思路。",
+        "why_relevant": "综述直指入侵检测的可观测性、标注与评测基础问题，与研究者对溯源图数据源可靠性、检测评测方法和对抗性规避的关切直接相关。",
+        "tags": [
+          "入侵检测",
+          "系统性综述",
+          "可观测性",
+          "规避抵抗"
+        ]
+      }
+    },
+    {
+      "paper": {
+        "id": "2612.31849",
+        "title": "Representation Learning for Security Alert Classification and Bidirectional Retrieval",
+        "abstract": "Security Operations Centers (SOCs) triage large volumes of alerts generated by endpoint detection and response (EDR) systems. These alerts contain low-level artifacts such as command lines and process lineage, while the tickets written during investigation capture the analyst's reasoning and eventual verdict. We use 97,306 SOC tickets to train models for both alert classification and bidirectional retrieval between alerts and tickets. By jointly optimizing classification and contrastive learning, our dual-path model achieves 23.3% Top-1 alert-to-ticket retrieval accuracy, compared to 3.7% for an encoder trained on classification alone. In the reverse direction, the model achieves 62.9% Top-1 accuracy. We also train a separate classifier that uses retrieved tickets as evidence, achieving a malicious-class F1 of 80.72% and a PR-AUC of 0.854. In a blind case study, three SOC analysts rated the retrieved tickets 4.77 out of 5 for relevance and 4.63 out of 5 for investigative usefulness.",
+        "authors": [
+          "Joseph Casale",
+          "Gloria Hwoang"
+        ],
+        "categories": [
+          "cs.CR",
+          "cs.IR"
+        ],
+        "published": "2026-12-19T02:32:07Z",
+        "url": "https://arxiv.org/abs/2612.31849",
+        "pdf_url": "https://arxiv.org/pdf/2612.31849"
+      },
+      "lexical_score": 9.893,
+      "review": {
+        "score": 6,
+        "title_translated": "面向安全告警分类与双向检索的表征学习",
+        "tldr": "该论文利用 97,306 条 SOC 工单训练模型，实现 EDR 告警分类以及告警与调查工单之间的双向检索，并将其作为分类证据。",
+        "method": "构建双路径模型，联合优化分类目标与对比学习，学习告警（命令行、进程血缘等底层工件）与工单之间的共享表征，并训练一个以检索到的工单为证据的独立分类器。",
+        "findings": "联合优化后告警到工单的 Top-1 检索准确率为 23.3%，仅用分类训练的编码器为 3.7%；反方向 Top-1 准确率为 62.9%；以检索工单为证据的分类器恶意类 F1 为 80.72%、PR-AUC 为 0.854；盲测案例研究中三名分析师对检索工单的相关性评分为 4.77/5，调查有用性评分为 4.63/5。",
+        "why_relevant": "论文涉及主机侧 EDR 告警、进程血缘等审计工件以及基于真实 SOC 数据的告警分类与评测设置，与该研究者的主机日志异常检测和评测数据集兴趣相关，但不涉及时序图神经网络或溯源图建模。",
+        "tags": [
+          "告警分类",
+          "对比学习",
+          "SOC 工单检索",
+          "EDR 日志"
+        ]
+      }
+    },
+    {
+      "paper": {
+        "id": "2612.33442",
+        "title": "Signed but Never Verified: Securing OAuth Delegation against Prompt-Injected LLM Assistants",
+        "abstract": "When an AI agent operates as an OAuth client, the IETF Transaction Tokens draft permits issuers to incorporate request values into signed claims without verifying their provenance. An adversary who steers the agent's inputs can obtain valid signatures over adversarial claims and gain unauthorized access even in fully compliant deployments, a vulnerability we term claim laundering. We formalize a steerable agent that retains uncompromised keys and faithfully executes the protocol while its request values are influenced by an adversary. We prove that claim copying is sound if and only if the requester faithfully conveys the user's statement. Across 88 Tamarin variants of Transaction Tokens and token exchange, including 19 independently verified in ProVerif, we demonstrate violations of context provenance and robust authorization without compromising any participant, while scope attenuation and actor chain integrity remain intact. Conventional security guarantees conditioned on the absence of corruption fail to capture these attacks, revealing a certification gap that we reproduce in an independent public model. Validation without consulting authoritative sources also fails to prevent claim laundering. We propose origin marks to distinguish verified claims from requester assertions, restrict authorization to verified claims, permit assertions only to narrow privileges, and prohibit trust elevation without authoritative validation. We establish the necessity of each condition and prove their joint sufficiency in Lean 4 over arbitrary issuer chains, provided agents cannot modify authoritative records. Preventing lateral steering within existing user privileges additionally requires a mandate specific to each task. Empirically, both examined open source implementations sign request values without verification, and steering attacks succeed against five of seven evaluated LLMs.",
+        "authors": [
+          "Rabimba Karanjai",
+          "Yang Lu",
+          "Wujie Xiong",
+          "David Yu",
+          "Lei Xu",
+          "Weidong Shi"
+        ],
+        "categories": [
+          "cs.CR"
+        ],
+        "published": "2026-12-20T16:17:36Z",
+        "url": "https://arxiv.org/abs/2612.33442",
+        "pdf_url": "https://arxiv.org/pdf/2612.33442"
+      },
+      "lexical_score": 10.834,
+      "review": null
+    }
+  ]
+}
