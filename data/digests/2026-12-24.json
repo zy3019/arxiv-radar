@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-24",
+  "fetched": 274,
+  "matched": 120,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.39747",
+        "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
+        "abstract": "Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column. We show that this does not remove capture time, and measure what the remaining time does to detection results. We define five channels through which time reaches flow features and audit six public releases. The four audited releases from one provider (BCCC) all carry a fault of the NTLFlowLyzer flow meter, also reported in concurrent work: when a flow direction holds a single packet, its inter-arrival-time statistics contain that packet's absolute Unix time. This affects 38-75% of flows. Re-extracting a day of CIC-IDS2017 from packets reproduces the leak, and patching only this fault removes it. On identical splits with leaky and fixed features, the leak distorts results in both directions. At a 1% false-positive rate, XGBoost's detection of unseen attacks rises from 13.7% to 58.6% on one release and falls from 93.7% to 23.6% on another. The sign depends on when the held-out attacks were captured, and one release is almost unaffected, so leaky results cannot be corrected afterwards. On our main testbed, tree ensembles exploit the leak under every input transform we tried, and neural models only under a quantile transform. Fixing the leak does not remove the capture schedule: benign traffic recorded during attacks remains distinguishable in four of the six releases, and detectors exploit this in two. We contribute a leak checker, a reporting checklist and a leak-free unseen-attack baseline for the testbed.",
+        "authors": [
+          "Kamrul Hasan"
+        ],
+        "categories": [
+          "cs.CR",
+          "cs.LG"
+        ],
+        "published": "2026-12-23T18:54:28Z",
+        "url": "https://arxiv.org/abs/2612.39747",
+        "pdf_url": "https://arxiv.org/pdf/2612.39747"
+      },
+      "lexical_score": 18.93,
+      "review": {
+        "score": 7,
+        "title_translated": "基于流的入侵检测数据集中的时间戳泄漏：根因、普遍性与影响",
+        "tldr": "该论文揭示仅删除时间戳列并不能消除基于流量的入侵检测数据集中的采集时间信息，并系统测量了这种泄漏的根因与对检测结果的影响。",
+        "method": "作者定义了时间信息进入流特征的五个通道，审计了六个公开数据集发布，并针对 NTLFlowLyzer 流表计量器的单包流到达时间统计缺陷做根因定位与修复，同时在相同数据划分下对比泄漏特征与修复特征的检测表现。",
+        "findings": "六次审计中有四次来自同一提供方（BCCC）的发布均存在该缺陷，影响 38-75% 的流；从原始包重新提取 CIC-IDS2017 一天数据可复现该泄漏，仅修复该缺陷即可消除。在 1% 假阳性率下，泄漏使 XGBoost 对未见攻击的检测率在一个发布上从 13.7% 升至 58.6%，在另一个上从 93.7% 降至 23.6%，方向取决于留出攻击的采集时间，因此无法事后校正；此外像树集成模型在作者尝试的各种输入变换下都能利用该泄漏，而神经网络仅在分位数变换下利用，且修复泄漏后六次发布中仍有四次可区分攻击期间采集的正常流量。",
+        "why_relevant": "该工作直击研究者关心的 DARPA TC、OpTC 等入侵检测数据集的标注与基准质量问题，说明时间信息泄漏会系统性扭曲评测结果，对时序图与流式检测的评测方法有直接警示价值。",
+        "tags": [
+          "数据集质量",
+          "时间戳泄漏",
+          "入侵检测评测",
+          "基准问题"
+        ]
+      }
+    },
+    {
+      "paper": {
+        "id": "2612.38725",
+        "title": "Techniques Outlast Timelines: How Attacker Knowledge Shapes the Resilience of APT Forensic Reconstruction",
+        "abstract": "Investigators reconstruct advanced persistent threat (APT) intrusions from endpoint logs, but an attacker who controls a host can delete the very records that reconstruction depends on. Earlier work has examined how benign log reduction preserves evidence, how tampering can be detected, and how detectors can be evaded; it has rarely measured how much reconstruction degrades when the deleter knows which records to target. We evaluate three reconstruction methods (a rule-based correlator, a provenance-graph tracker with gap repair, and a learned per-record classifier) on 51 attack episodes from the Windows-APT 2025 dataset, under random loss and under an attacker-knowledge ladder: deleting one's own traces, deleting the most valuable traces, and method-specific white-box optimisation. In this dataset, technique and tactic coverage are far more resilient than timelines (a retention gap of 0.32 to 0.44 at 20% loss), and the ordering of recovered events is almost never wrong, so what is lost is events and not their order. Under random loss, quality falls roughly in proportion to the evidence removed, with no collapse. Most of the damage from an informed attacker comes from knowing its own footprint; ranking traces by value adds only 3 to 4 points of area under the resilience curve. Method-specific optimisation costs the rule-based and graph methods about 15 to 19 points but has no measurable effect on the learned classifier, whose near-perfect baseline suggests that the scripted attacks are easy to separate; we do not claim that this resistance generalises. Graph gap repair costs a little precision on intact evidence but pays off beyond roughly 20% loss, and the ordering of the methods is unchanged under alternative quality weightings. Confidence intervals resample source files to respect dependence. The results come from one scripted dataset and should be read accordingly.",
+        "authors": [
+          "Mohammad Abdul Rehman",
+          "Muhammad Saqib",
+          "Abbas Anwar"
+        ],
+        "categories": [
+          "cs.CR",
+          "cs.AI"
+        ],
+        "published": "2026-12-23T09:47:26Z",
+        "url": "https://arxiv.org/abs/2612.38725",
+        "pdf_url": "https://arxiv.org/pdf/2612.38725"
+      },
+      "lexical_score": 39.421,
+      "review": {
+        "score": 6,
+        "title_translated": "技术痕迹胜过时间线：攻击者知识如何塑造 APT 取证重建的韧性",
+        "tldr": "论文在 Windows-APT 2025 数据集的 51 个攻击情景上，衡量当攻击者有针对性地删除端点日志记录时，三种 APT 入侵重建方法的性能退化，发现技术/战术覆盖比时间线重建更抗删失。",
+        "method": "比较基于规则的关联器、带缺失修复的溯源图追踪器和逐记录学习的分类器，在随机丢失与三级攻击者知识阶梯（删自身痕迹、按价值删除、针对具体方法的白盒优化）下评估重建质量，并用重采样源文件的方式给出置信区间。",
+        "findings": "在 20% 丢失下技术与战术覆盖的保留率比时间线高 0.32 到 0.44，恢复事件的顺序几乎从不出错；知道自身足迹是主要损害来源，按价值排序仅额外增加 3–4 个 AUC 点；白盒优化使规则与图方法下降约 15–19 点，但对学习分类器无显著影响（作者不主张该抗性可泛化）；图缺失修复略损精确率，但在约 20% 丢失后开始获益。",
+        "why_relevant": "与研究者关注的溯源图 APT 检测、DARPA TC/OpTC 式评测与标注质量问题及日志删除/对抗下的基准可靠性直接相关，但仅涉及 Windows-APT 端点日志且为单一脚本化数据集。",
+        "tags": [
+          "APT 取证重建",
+          "溯源图",
+          "日志删失与对抗",
+          "评测基准"
+        ]
+      }
+    }
+  ]
+}
