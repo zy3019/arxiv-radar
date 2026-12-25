@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-25",
+  "fetched": 216,
+  "matched": 84,
+  "entries": [
+    {
+      "paper": {
+        "id": "2612.40226",
+        "title": "Shortcut Learning From Sampled Candidate Lists in Temporal Link Prediction",
+        "abstract": "Temporal link predictors are trained against sampled negatives and evaluated on sampled candidate lists, and both samplers shape what a ranker learns. In this paper, we study both on the Temporal Graph Benchmark (TGB), whose lists draw up to half of their negatives from the past destinations of the source. These lists can reveal their own answer, because for a source with a long history, every list holds the same number of historical negatives, and hence a positive that the source has visited before adds one more. An audit confirms this on every query of four shipped test files. We then train log-linear, multilayer perceptron (MLP), list-aware, and DyGFormer rankers. Historical training negatives give the log-linear and MLP rankers an offset that the lists of tgbl-review and tgbl-comment reward and uniform lists penalize. Subtracting the log sampling probability removes this offset for the MLP but only in part for the log-linear ranker. A list-aware ranker trained on TGB-style lists learns their composition as a shortcut, and on lists that hide it, its mean reciprocal rank on the affected repeat positives falls by up to 66.6 points. To remove this shortcut, we propose a generator that fixes the number of historical candidates, with the positive included, and gives the list a closed-form posterior. A list-aware ranker trained on its lists keeps its accuracy on both kinds of lists. An MLP matches this ranker without training on whole lists when its negatives and scores are both corrected for their sampling probabilities.",
+        "authors": [
+          "Nipun Bansal"
+        ],
+        "categories": [
+          "cs.LG"
+        ],
+        "published": "2026-12-24T03:06:22Z",
+        "url": "https://arxiv.org/abs/2612.40226",
+        "pdf_url": "https://arxiv.org/pdf/2612.40226"
+      },
+      "lexical_score": 19.019,
+      "review": {
+        "score": 8,
+        "title_translated": "时序链接预测中采样候选列表带来的捷径学习",
+        "tldr": "论文在 Temporal Graph Benchmark (TGB) 上审计了采样负样本与候选列表构造带来的捷径学习问题，并提出改进的负样本生成器使模型在两类列表上都保持准确率。",
+        "method": "作者审计了 TGB 测试文件中候选列表的组成（其负样本多达半数来自源节点的历史目的地，从而泄露答案），训练 log-linear、MLP、list-aware 和 DyGFormer 排序器做对照实验，并提出一种固定历史候选数量、具有闭式后验的负样本生成器。",
+        "findings": "历史训练负样本给 log-linear 与 MLP 排序器带来偏移，减去对数采样概率可消除 MLP 的偏移但只能部分消除 log-linear 的偏移；在 TGB 风格列表上训练的 list-aware 排序器学会列表组成的捷径，在隐藏该组成信息的列表上对受影响的重复正样本 MRR 最多下降 66.6 个点，而用作者生成器构造的列表训练的 list-aware 排序器在两类列表上都保持准确率；对负样本与分数都做采样概率校正后，MLP 无需在整列表上训练即可达到相同水平。",
+        "why_relevant": "该工作直接涉及时序图学习的评测与基准质量问题（TGB 候选列表与负采样偏差），与研究者关注的时序图模型评测方法、基准可靠性高度相关，且实验包含 DyGFormer。",
+        "tags": [
+          "时序链接预测",
+          "评测基准",
+          "负采样偏差",
+          "DyGFormer"
+        ]
+      }
+    }
+  ]
+}
